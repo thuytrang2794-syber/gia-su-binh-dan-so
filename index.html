@@ -1,0 +1,540 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gia sư Bình dân số & Lá chắn chống lừa đảo</title>
+  <style>
+    :root {
+      --bg: #fdfaf3;
+      --card: #ffffff;
+      --text: #111827;
+      --primary: #0f766e;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --safe: #15803d;
+      --safe-bg: #dcfce7;
+      --border: #d1d5db;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 16px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 20px;
+    }
+
+    header h1 { margin: 0 0 6px 0; font-size: 28px; }
+    header p { margin: 0; font-size: 19px; opacity: 0.95; }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .card h2 {
+      margin: 0 0 14px 0;
+      font-size: 24px;
+      color: var(--primary);
+    }
+
+    /* Thanh chọn giọng đọc */
+    .voice-bar {
+      background: #f3f4f6;
+      border: 2px solid #d1d5db;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .voice-bar label { font-size: 18px; font-weight: 700; color: #374151; }
+
+    .voice-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    select#voiceSelect {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 12px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: 2px solid #9ca3af;
+      background: #fff;
+    }
+
+    #voiceWarning {
+      display: none;
+      font-size: 17px;
+      color: #991b1b;
+      background: #fee2e2;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    /* Nút Micro lớn */
+    .mic-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    #micBtn {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.35);
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    #micBtn:active { transform: scale(0.95); }
+    #micBtn.listening {
+      background: var(--danger);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); }
+      70% { box-shadow: 0 0 0 22px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    .mic-icon { font-size: 48px; }
+    #micStatus { font-size: 20px; font-weight: 600; text-align: center; color: #374151; }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      font-size: 20px;
+      padding: 14px;
+      border: 2px solid #9ca3af;
+      border-radius: 14px;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    button.action-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 16px;
+      font-size: 21px;
+      font-weight: bold;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .btn-paste { background: #e5e7eb; color: #111827; }
+    .btn-check { background: var(--danger); color: #fff; }
+    .btn-clear { background: #f3f4f6; color: #374151; border: 2px solid #d1d5db; flex: 0.4; min-width: 90px; }
+    .btn-test-voice {
+      padding: 10px 16px;
+      font-size: 18px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    #resultBox {
+      display: none;
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 16px;
+      border: 3px solid transparent;
+      font-size: 22px;
+    }
+
+    .result-danger { background: var(--danger-bg); border-color: var(--danger) !important; color: #7f1d1d; }
+    .result-warn { background: var(--warn-bg); border-color: var(--warn) !important; color: #78350f; }
+    .result-safe { background: var(--safe-bg); border-color: var(--safe) !important; color: #14532d; }
+
+    .result-title { font-size: 25px; font-weight: 800; margin-bottom: 8px; }
+
+    .quick-tips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .chip {
+      background: #ecfdf5;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .speak-btn {
+      margin-top: 12px;
+      padding: 10px 18px;
+      font-size: 19px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      background: #111827;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .note { font-size: 16px; color: #4b5563; text-align: center; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Gia sư Bình dân số</h1>
+      <p>Hỏi bằng giọng nói • Kiểm tra lừa đảo trong 3 giây</p>
+    </header>
+
+    <!-- CÀI ĐẶT GIỌNG ĐỌC TIẾNG VIỆT -->
+    <div class="voice-bar">
+      <label for="voiceSelect">🔊 Giọng đọc tiếng Việt:</label>
+      <div class="voice-controls">
+        <select id="voiceSelect">
+          <option value="">Đang tải danh sách giọng...</option>
+        </select>
+        <button class="btn-test-voice" onclick="speakText('Xin chào bác! Con là Gia sư Bình dân số, sẵn sàng hỗ trợ bác ạ.')">Nghe thử</button>
+      </div>
+      <div id="voiceWarning">
+        ⚠️ Trình duyệt này chưa có sẵn giọng tiếng Việt. Hãy mở file này bằng <b>Microsoft Edge</b> (có sẵn giọng Hoài My, Nam Minh rất tự nhiên khi có mạng) hoặc cài thêm ngôn ngữ Tiếng Việt trong cài đặt máy.
+      </div>
+    </div>
+
+    <!-- PHẦN 1: GIA SƯ GIỌNG NÓI -->
+    <div class="card">
+      <h2>1. Bấm nút để hỏi cách dùng điện thoại</h2>
+      <div class="mic-wrapper">
+        <button id="micBtn" onclick="toggleListening()">
+          <span class="mic-icon">🎤</span>
+          <span id="micLabel">BẤM ĐỂ NÓI</span>
+        </button>
+        <div id="micStatus">Bác bấm nút tròn màu xanh rồi nói câu hỏi nhé!</div>
+      </div>
+
+      <div class="quick-tips">
+        <button class="chip" onclick="handleVoiceQuestion('Cách tăng cỡ chữ trên điện thoại')">Tăng cỡ chữ</button>
+        <button class="chip" onclick="handleVoiceQuestion('Cách gửi ảnh trên Zalo')">Gửi ảnh Zalo</button>
+        <button class="chip" onclick="handleVoiceQuestion('Cách chặn số lạ làm phiền')">Chặn số lạ</button>
+        <button class="chip" onclick="handleVoiceQuestion('Có người gọi nói tôi trúng thưởng')">Báo trúng thưởng</button>
+      </div>
+
+      <div id="voiceAnswerBox" style="display:none; margin-top:16px; padding:16px; background:#f0fdfa; border:2px solid #0f766e; border-radius:14px;">
+        <div id="heardText" style="font-size:19px; color:#374151; margin-bottom:8px;"></div>
+        <div id="answerText" style="font-size:22px; font-weight:500;"></div>
+        <button class="speak-btn" onclick="speakText(lastAnswer)">🔊 Đọc lại to hơn</button>
+      </div>
+    </div>
+
+    <!-- PHẦN 2: LÁ CHẮN CHỐNG LỪA ĐẢO -->
+    <div class="card">
+      <h2>2. Lá chắn kiểm tra tin nhắn & đường link</h2>
+      <textarea id="scamInput" placeholder="Dán tin nhắn hoặc đường link nghi ngờ vào đây..."></textarea>
+      <div class="btn-row">
+        <button class="action-btn btn-paste" onclick="pasteFromClipboard()">📋 Dán nhanh</button>
+        <button class="action-btn btn-check" onclick="checkScam()">🛡️ Kiểm tra ngay</button>
+        <button class="action-btn btn-clear" onclick="clearInput()">Xóa</button>
+      </div>
+
+      <div id="resultBox">
+        <div class="result-title" id="resultTitle"></div>
+        <div id="resultDesc"></div>
+        <button class="speak-btn" onclick="speakText(lastScamReadout)">🔊 Đọc cảnh báo</button>
+      </div>
+    </div>
+
+    <div class="note">
+      Mẹo: Mở bằng <b>Microsoft Edge</b> (có kết nối Internet) để nghe giọng tiếng Việt tự nhiên nhất mà không cần cài đặt thêm.
+    </div>
+  </div>
+
+  <script>
+    let lastAnswer = "";
+    let lastScamReadout = "";
+    let recognition = null;
+    let isListening = false;
+    let allVoices = [];
+
+    // ====== PHẦN SỬA LỖI GIỌNG ĐỌC TIẾNG VIỆT ======
+    function isVietnameseVoice(v) {
+      const lang = (v.lang || "").toLowerCase();
+      const name = (v.name || "").toLowerCase();
+      return lang.startsWith("vi") || name.includes("vietnam") || name.includes("tiếng việt") || name.includes("hoaimy") || name.includes("namminh");
+    }
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      allVoices = window.speechSynthesis.getVoices();
+      const select = document.getElementById('voiceSelect');
+      const warning = document.getElementById('voiceWarning');
+
+      if (allVoices.length === 0) return; // Chưa tải xong, đợi sự kiện onvoiceschanged
+
+      const viVoices = allVoices.filter(isVietnameseVoice);
+      select.innerHTML = "";
+
+      if (viVoices.length > 0) {
+        warning.style.display = "none";
+        // Ưu tiên giọng HoaiMy, NamMinh hoặc Google Tiếng Việt lên đầu
+        viVoices.sort((a, b) => {
+          const score = (v) => {
+            const n = v.name.toLowerCase();
+            if (n.includes("hoaimy") || n.includes("namminh")) return 3;
+            if (n.includes("natural") || n.includes("google")) return 2;
+            return 1;
+          };
+          return score(b) - score(a);
+        });
+
+        viVoices.forEach(v => {
+          const opt = document.createElement('option');
+          opt.value = v.name;
+          opt.textContent = `${v.name} (${v.lang})`;
+          select.appendChild(opt);
+        });
+      } else {
+        warning.style.display = "block";
+        const opt = document.createElement('option');
+        opt.value = "";
+        opt.textContent = "Không tìm thấy giọng tiếng Việt trên máy";
+        select.appendChild(opt);
+      }
+    }
+
+    // Gọi ngay khi mở trang và lắng nghe khi trình duyệt tải xong danh sách giọng
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+      // Dự phòng cho một số trình duyệt nạp chậm
+      setTimeout(loadVoices, 500);
+      setTimeout(loadVoices, 1500);
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        alert("Trình duyệt không hỗ trợ đọc thành tiếng.");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      if (allVoices.length === 0) allVoices = window.speechSynthesis.getVoices();
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'vi-VN';
+      utter.rate = 0.9; // Đọc hơi chậm cho người lớn tuổi dễ nghe
+      utter.pitch = 1.0;
+
+      const selectedName = document.getElementById('voiceSelect').value;
+      const chosenVoice = allVoices.find(v => v.name === selectedName) || allVoices.find(isVietnameseVoice);
+
+      if (chosenVoice) {
+        utter.voice = chosenVoice;
+        utter.lang = chosenVoice.lang || 'vi-VN';
+      }
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ====== PHẦN NGHE GIỌNG NÓI (SPEECH-TO-TEXT) ======
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.lang = 'vi-VN';
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        isListening = true;
+        document.getElementById('micBtn').classList.add('listening');
+        document.getElementById('micLabel').innerText = 'ĐANG NGHE...';
+        document.getElementById('micStatus').innerText = 'Bác cứ nói rõ ràng nhé, con đang nghe...';
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        document.getElementById('micBtn').classList.remove('listening');
+        document.getElementById('micLabel').innerText = 'BẤM ĐỂ NÓI';
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById('micStatus').innerText = 'Con đã nghe rõ câu hỏi!';
+        handleVoiceQuestion(transcript);
+      };
+
+      recognition.onerror = () => {
+        document.getElementById('micStatus').innerText = 'Chưa nghe rõ hoặc chưa cấp quyền Micro. Bác bấm lại nhé!';
+      };
+    }
+
+    function toggleListening() {
+      if (!recognition) {
+        alert('Trình duyệt này chưa hỗ trợ nhận giọng nói. Bác vui lòng mở bằng Microsoft Edge hoặc Google Chrome nhé!');
+        return;
+      }
+      if (isListening) {
+        recognition.stop();
+      } else {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        recognition.start();
+      }
+    }
+
+    // ====== TRẢ LỜI MẪU ======
+    function handleVoiceQuestion(question) {
+      const q = question.toLowerCase();
+      let reply = "";
+
+      if (q.includes("cỡ chữ") || q.includes("chữ to")) {
+        reply = "Dạ, để làm chữ to lên: Bước 1, bác bấm vào biểu tượng bánh răng Cài đặt. Bước 2, chọn mục Màn hình và độ sáng. Bước 3, chọn Cỡ chữ và kéo thanh trượt sang bên phải cho dễ nhìn ạ.";
+      } else if (q.includes("zalo") || q.includes("gửi ảnh")) {
+        reply = "Dạ, để gửi ảnh trên Zalo: Bước 1, bác mở cuộc trò chuyện với người muốn gửi. Bước 2, bấm vào biểu tượng hình bức ảnh ở góc dưới bên phải. Bước 3, chọn bức ảnh muốn gửi rồi bấm nút Gửi màu xanh ạ.";
+      } else if (q.includes("chặn số") || q.includes("số lạ")) {
+        reply = "Dạ, để chặn số lạ: Bước 1, bác mở mục Cuộc gọi gần đây. Bước 2, bấm vào chữ i hoặc dấu ba chấm bên cạnh số điện thoại lạ. Bước 3, chọn Chặn người gọi này để họ không làm phiền bác nữa ạ.";
+      } else if (q.includes("trúng thưởng") || q.includes("công an") || q.includes("ngân hàng")) {
+        reply = "Bác ơi, hãy cảnh giác ngay ạ! Nếu có người gọi điện báo trúng thưởng, giả danh công an hay ngân hàng yêu cầu chuyển tiền, đó thường là lừa đảo. Bác tuyệt đối không làm theo và gọi cho con cháu kiểm tra lại ngay nhé.";
+      } else {
+        reply = `Con đã nghe bác hỏi: "${question}". Trên bản demo này, bác thử bấm vào các nút gợi ý bên trên hoặc dán tin nhắn nghi ngờ vào mục số 2 để con kiểm tra lừa đảo nhé!`;
+      }
+
+      lastAnswer = reply;
+      document.getElementById('voiceAnswerBox').style.display = 'block';
+      document.getElementById('heardText').innerText = 'Bác vừa hỏi: "' + question + '"';
+      document.getElementById('answerText').innerText = reply;
+      speakText(reply);
+    }
+
+    // ====== LÁ CHẮN CHỐNG LỪA ĐẢO ======
+    async function pasteFromClipboard() {
+      try {
+        const text = await navigator.clipboard.readText();
+        document.getElementById('scamInput').value = text;
+        if (text.trim()) checkScam();
+      } catch (err) {
+        alert('Trình duyệt chưa cho phép dán tự động. Bác nhấn giữ vào ô trống rồi chọn "Dán" nhé!');
+      }
+    }
+
+    function clearInput() {
+      document.getElementById('scamInput').value = '';
+      document.getElementById('resultBox').style.display = 'none';
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function checkScam() {
+      const text = document.getElementById('scamInput').value.trim();
+      if (!text) {
+        alert('Bác hãy dán tin nhắn hoặc đường link vào ô trước khi bấm Kiểm tra nhé!');
+        return;
+      }
+
+      const lower = text.toLowerCase();
+      const dangerKeywords = [
+        "chuyển tiền", "chuyển khoản", "khóa tài khoản", "tạm giữ", "viện kiểm sát",
+        "công an", "tòa án", "lệnh bắt", "trúng thưởng", "nhận quà miễn phí",
+        "mã otp", "mật khẩu", "cung cấp mã", ".apk", "nâng cấp sinh trắc học",
+        "làm nhiệm vụ", "việc nhẹ lương cao", "cấp bách", "trong vòng 2 giờ"
+      ];
+      const suspiciousLinks = ["bit.ly", "tinyurl", "shorturl", "t.me", ".xyz", ".top", ".vip", ".click", ".cc"];
+
+      let score = 0;
+      let reasons = [];
+
+      dangerKeywords.forEach(word => {
+        if (lower.includes(word)) {
+          score += 2;
+          reasons.push(`có cụm từ "${word}"`);
+        }
+      });
+
+      suspiciousLinks.forEach(link => {
+        if (lower.includes(link)) {
+          score += 2;
+          reasons.push(`chứa đường link rút gọn hoặc tên miền lạ (${link})`);
+        }
+      });
+
+      const hasHttp = /https?:\/\/|www\./i.test(text);
+      if (hasHttp && score === 0) {
+        score += 1;
+        reasons.push("tin nhắn có chứa đường link bên ngoài");
+      }
+
+      const box = document.getElementById('resultBox');
+      const title = document.getElementById('resultTitle');
+      const desc = document.getElementById('resultDesc');
+      box.style.display = 'block';
+      box.className = '';
+
+      if (score >= 2) {
+        box.classList.add('result-danger');
+        title.innerText = "🚨 NGUY HIỂM: CÓ DẤU HIỆU LỪA ĐẢO!";
+        const uniqueReasons = [...new Set(reasons)].slice(0, 3).join(", ");
+        desc.innerHTML = `Lý do: ${uniqueReasons}.<br><strong>Dặn dò:</strong> Bác tuyệt đối <strong>KHÔNG bấm vào link</strong>, <strong>KHÔNG chuyển tiền</strong>, <strong>KHÔNG đọc mã OTP</strong> và gọi cho con cháu xác nhận lại ngay ạ!`;
+        lastScamReadout = `Nguy hiểm, có dấu hiệu lừa đảo! Tin nhắn này ${uniqueReasons}. Bác tuyệt đối không bấm vào đường link, không chuyển tiền, không đọc mã OTP và gọi cho con cháu ngay nhé.`;
+      } else if (score === 1) {
+        box.classList.add('result-warn');
+        title.innerText = "⚠️ CẢNH GIÁC: CẦN KIỂM TRA LẠI";
+        desc.innerHTML = `Tin nhắn này có chứa đường link lạ. Bác đừng vội bấm vào nếu chưa rõ ai gửi. Hãy hỏi con cháu xem trước cho chắc chắn nhé!`;
+        lastScamReadout = `Cảnh giác! Tin nhắn này có chứa đường link bên ngoài. Bác đừng vội bấm vào, hãy hỏi con cháu kiểm tra lại trước nhé.`;
+      } else {
+        box.classList.add('result-safe');
+        title.innerText = "✅ CHƯA THẤY DẤU HIỆU LỪA ĐẢO RÕ RÀNG";
+        desc.innerHTML = `Hệ thống chưa phát hiện từ khóa lừa đảo phổ biến. Tuy nhiên, nếu tin nhắn yêu cầu tiền bạc hoặc thông tin cá nhân, bác vẫn nên cẩn thận xác nhận lại qua điện thoại.`;
+        lastScamReadout = `Chưa thấy dấu hiệu lừa đảo rõ ràng trong tin nhắn này. Tuy nhiên bác vẫn nên cẩn thận nếu có ai hỏi đến tiền bạc hoặc mật khẩu nhé.`;
+      }
+
+      speakText(lastScamReadout);
+    }
+  </script>
+</body>
+</html></pre>
+        </body>
+    </html>
